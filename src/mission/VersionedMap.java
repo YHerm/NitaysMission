@@ -5,12 +5,15 @@ import mission.commands.PutCommand;
 import mission.commands.RemoveCommand;
 import mission.commands.TransformCommand;
 import mission.exceptions.InvalidValueException;
+import mission.exceptions.MapException;
 import mission.exceptions.MissingKeyException;
 import mission.exceptions.NothingToUndoException;
 
+import java.util.Collection;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Stack;
+import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
 
 public class VersionedMap<K, V> {
@@ -89,6 +92,22 @@ public class VersionedMap<K, V> {
 
     public Change<K, V> redo() throws NothingToUndoException, InvalidValueException, MissingKeyException {
         return changes.push(cancelAction(undos));
+    }
+
+    public void executeAll(
+        Collection<? extends MapCommand<K, V>> commands,
+        Consumer<? super Change<K, V>> successHandler,
+        Consumer<? super MapException> errorHandler
+    ) {
+        for (MapCommand<K, V> command : commands) {
+            Change<K, V> change;
+            try {
+                change = execute(command);
+                successHandler.accept(change);
+            } catch (MapException mapException) {
+                errorHandler.accept(mapException);
+            }
+        }
     }
 
 

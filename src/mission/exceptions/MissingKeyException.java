@@ -1,3 +1,3 @@
 package mission.exceptions;
 
-public class MissingKeyException extends Exception {}
+public class MissingKeyException extends MapException {}

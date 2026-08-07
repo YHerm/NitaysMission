@@ -24,6 +24,17 @@ public class Main {
         map.undo();
 
         System.out.println(map.get("alice")); // 20
+
+        map.executeAll(
+            commands,
+            change -> System.out.println(
+                "Changed: " + change.key()
+            ),
+            error -> System.out.println(
+                "Failed: " + error.getMessage()
+            )
+        );
+
     }
 
 }

@@ -1,3 +1,3 @@
 package mission.exceptions;
 
-public class InvalidValueException extends Exception {}
+public class InvalidValueException extends MapException {}
